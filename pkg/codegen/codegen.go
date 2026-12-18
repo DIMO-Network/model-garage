@@ -25,7 +25,7 @@ func EnsureDir(dir string) error {
 		return fmt.Errorf("error checking output directory: %w", err)
 	}
 	// create the output directory
-	err = os.MkdirAll(dir, readAll)
+	err = os.MkdirAll(dir, readAll) //nolint:gosec // G301: output holds generated source meant to be committed and read by anyone
 	if err != nil {
 		return fmt.Errorf("error creating output directory: %w", err)
 	}
